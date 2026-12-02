@@ -22,7 +22,7 @@ You can manage the numbers of users to onboard over time - add, remove, to contr
 
 ### 1. Decide on the identifier and the name for the allow list
 
-Before starting any implementation you should decide upon a stable identifier you will use to identify users. For example, a national insurance number or other identifier retrieved from auth. _This cannot be a value provided by a user themselves_. Consider how agents, or groups with the same enrolment allocated to multiple accounts, will be affected if you use either the account identifier or the an tax enrolment for the allow list.
+Before starting any implementation you should decide upon a stable identifier you will use to identify users. For example, a national insurance number or other identifier retrieved from auth. _This cannot be a value provided by a user themselves_. Consider how agents, or groups with the same enrolment allocated to multiple accounts, will be affected if you use either the account identifier or a tax enrolment for the allow list.
 
 You should also decide upon the name for the allow list. A service can have multiple allow lists and each will be treated as independent of the other. For example for use in a service named `fake-frontend` for a private beta, you can use the name `fake-frontend-private-beta-2026`.
 

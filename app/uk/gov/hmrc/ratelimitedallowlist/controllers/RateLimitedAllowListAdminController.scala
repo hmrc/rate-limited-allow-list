@@ -65,21 +65,21 @@ class RateLimitedAllowListAdminController @Inject()(
               Ok(Json.toJson(services.map(_.value)))
 
   def getAllowLists(service: Service): Action[AnyContent] =
-    auth.authorized.admin.service(service).async:
+    auth.authenticated().async:
       allowListConfig.get(service)
         .map:
           case list if list.isEmpty => NotFound
           case list                 => Ok(Json.toJson(list))
 
   def get(service: Service, feature: Feature): Action[AnyContent] =
-    auth.authorized.admin.service(service).async:
+    auth.authenticated().async:
       allowListConfig.get(AllowList(service, feature))
         .map:
           case Some(value) => Ok(Json.toJsObject(value))
           case None => NotFound
 
   def getAllowListReport(service: Service, feature: Feature): Action[AnyContent] =
-    auth.authorized.admin.service(service) async:
+    auth.authenticated() async:
       allowList.count(service, feature)
         .map: count =>
           val response = AllowListReportResponse(service.value, feature.value, count, List.empty)
